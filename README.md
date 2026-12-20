@@ -2,9 +2,8 @@
 
 Image Processing course project on the LPBlur dataset.
 
-We take 500 blurred license plate images, convert them to grayscale, apply 4 enhancement
-methods (HE, Gamma, Gaussian, Median) and compare each result with the sharp image using
-PSNR, SSIM and MSE.
+500 blurred license plate images are converted to grayscale, enhanced with 4 methods
+(HE, Gamma, Gaussian, Median) and compared with the sharp image using PSNR, SSIM and MSE.
 
 ## Team
 - محمد ماهر محمد
@@ -15,27 +14,15 @@ PSNR, SSIM and MSE.
 - محمد عبده
 
 ## Files
-| File | What it does |
-|---|---|
-| `src/enhancement.py` | The 4 methods |
-| `src/main.py` | Loads 500 images, applies the methods, computes PSNR/SSIM/MSE, saves tables and figures |
-| `src/gui.py` | Window to try the methods on a random plate |
-| `src/make_report.py` | Builds `Report.pdf` |
-| `results/` | Tables (`.csv`) and figures (`.png`) |
+- `project.ipynb`: all the code and results
+- `Report.pdf`: the report
 
 ## Run
-```
-pip install -r requirements.txt
-gdown 1ygdpsYdFVUbDoBtcTpb-D0ag9g-ONi0S -O LPBlur.zip
-```
-Unzip so that the images are in `data/LPBlur/blur` and `data/LPBlur/sharp`, then from the project folder:
-```
-python src/main.py
-python src/make_report.py
-python src/gui.py
-```
+1. `pip install -r requirements.txt`
+2. Download LPBlur (`gdown 1ygdpsYdFVUbDoBtcTpb-D0ag9g-ONi0S`) and unzip it so the images are in `data/LPBlur/blur` and `data/LPBlur/sharp`
+3. Open `project.ipynb` and run all cells
 
-## Result
+## Result (500 images)
 | Method | PSNR | SSIM | MSE |
 |---|---|---|---|
 | Blurred (no method) | 22.67 | 0.649 | 573.7 |
@@ -43,5 +30,3 @@ python src/gui.py
 | Gamma | 17.67 | 0.606 | 1158.2 |
 | Gaussian | 22.68 | 0.651 | 572.9 |
 | Median | 22.68 | 0.651 | 573.3 |
-
-Gaussian and Median give a very small gain; none of the 4 methods can remove the motion blur.

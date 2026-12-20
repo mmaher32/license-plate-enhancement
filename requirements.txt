@@ -2,8 +2,5 @@ numpy
 opencv-python-headless
 scikit-image
 matplotlib
-pillow
-reportlab
-arabic-reshaper
-python-bidi
-gdown
+pandas
+ipykernel
