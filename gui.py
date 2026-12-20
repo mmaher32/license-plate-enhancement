@@ -4,6 +4,15 @@
 import ctypes
 import os
 import random
+import subprocess
+import sys
+
+# If this file is started with another Python (for example the Run button in VS Code),
+# start it again with the project's Python in .venv, which has all the libraries.
+VENV = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".venv")
+if os.path.isdir(VENV) and os.path.normcase(os.path.abspath(sys.prefix)) != os.path.normcase(VENV):
+    sys.exit(subprocess.call([os.path.join(VENV, "Scripts", "pythonw.exe"), os.path.abspath(__file__)]))
+
 import tkinter as tk
 
 import cv2
