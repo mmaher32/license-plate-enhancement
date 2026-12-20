@@ -14,14 +14,26 @@ from reportlab.lib.utils import ImageReader
 from reportlab.platypus import (Image, KeepTogether, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table,
                                 TableStyle)
 
+import arabic_reshaper
+from bidi.algorithm import get_display
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+
 TEAM = [
-    "Muhammed Maher Mohamed",
-    "Mahmoud Ahmed Ibrahim",
-    "Mohamed Khaled",
-    "Mohamed Ali",
-    "Mohamed Saber",
-    "Mohamed Abdo",
+    "محمد ماهر محمد",
+    "محمود احمد ابراهيم",
+    "محمد خالد",
+    "محمد علي",
+    "محمد صابر",
+    "محمد عبده",
 ]
+
+# Arabic needs a font with Arabic glyphs + letter shaping + right-to-left ordering
+pdfmetrics.registerFont(TTFont("Arabic", os.path.join(os.environ.get("WINDIR", "C:/Windows"), "Fonts", "arial.ttf")))
+
+
+def ar(text):
+    return get_display(arabic_reshaper.reshape(text))
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 RES = os.path.join(ROOT, "results")
@@ -90,8 +102,9 @@ def build():
           Paragraph("Making blurred license plate images clearer using grayscale image processing",
                     ParagraphStyle("c2", parent=P, fontSize=12, alignment=TA_CENTER)),
           Spacer(1, 1.8 * cm),
-          Paragraph("<b>Team members</b><br/>" + "<br/>".join(f"{i + 1}. {n}" for i, n in enumerate(TEAM)),
-                    ParagraphStyle("tm", parent=P, alignment=TA_CENTER, fontSize=12, leading=20)),
+          Paragraph("<b>Team members</b>", ParagraphStyle("tmh", parent=P, alignment=TA_CENTER, fontSize=12)),
+          Paragraph("<br/>".join(ar(n) for n in TEAM),
+                    ParagraphStyle("tm", parent=P, fontName="Arabic", alignment=TA_CENTER, fontSize=14, leading=24)),
           Spacer(1, 1.5 * cm),
           Paragraph("Benha University - 4th year - 2026", ParagraphStyle("c3", parent=P, alignment=TA_CENTER)),
           PageBreak()]
@@ -273,7 +286,7 @@ def build():
                             "and the numbers immediately."))
 
     doc = SimpleDocTemplate(OUT_PDF, pagesize=A4, leftMargin=2 * cm, rightMargin=2 * cm, topMargin=1.8 * cm, bottomMargin=1.8 * cm,
-                            title="License Plate Image Enhancement - LPBlur", author=", ".join(TEAM))
+                            title="License Plate Image Enhancement - LPBlur", author="LPBlur project team")
     doc.build(s, onFirstPage=lambda c, d: None, onLaterPages=footer)
     print("written", OUT_PDF)
 

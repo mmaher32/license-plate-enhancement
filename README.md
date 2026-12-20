@@ -6,12 +6,12 @@ Image Processing course project: making blurred license plate images clearer wit
 
 ## Team
 
-1. Muhammed Maher Mohamed
-2. Mahmoud Ahmed Ibrahim
-3. Mohamed Khaled
-4. Mohamed Ali
-5. Mohamed Saber
-6. Mohamed Abdo
+- محمد ماهر محمد
+- محمود احمد ابراهيم
+- محمد خالد
+- محمد علي
+- محمد صابر
+- محمد عبده
 
 ## What it does
 

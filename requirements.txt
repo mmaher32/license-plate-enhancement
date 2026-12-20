@@ -8,3 +8,5 @@ pillow
 reportlab
 gdown
 easyocr
+arabic-reshaper
+python-bidi
