@@ -1,0 +1,6 @@
+method,PSNR,SSIM,MSE,images
+Blurred (no method),27.28,0.751,222.5,208
+HE,8.76,0.354,9401.0,208
+Gamma,18.41,0.666,973.1,208
+Gaussian,27.3,0.753,221.8,208
+Median,27.29,0.753,222.2,208
