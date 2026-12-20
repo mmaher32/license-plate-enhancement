@@ -15,6 +15,7 @@ Image Processing course project on the LPBlur dataset.
 
 ## Files
 - `project.ipynb`: all the code and results
+- `gui.py`: a small window to try the 4 methods on a random plate
 - `Report.pdf`: the report
 
 ## Run
